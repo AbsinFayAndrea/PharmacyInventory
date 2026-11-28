@@ -109,7 +109,6 @@ classDiagram
 
 ```mermaid
 erDiagram
-    erDiagram
     SUPPLIERS ||--o{ BATCHES : "supplies"
     MEDICINES ||--o{ BATCHES : "has"
     BATCHES ||--o{ STOCK_MOVEMENTS : "tracked by"
