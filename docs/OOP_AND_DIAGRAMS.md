@@ -107,7 +107,9 @@ classDiagram
 
 ## 2. Entity Relationship Diagram (Mermaid)
 
+```mermaid
 erDiagram
+    erDiagram
     SUPPLIERS ||--o{ BATCHES : "supplies"
     MEDICINES ||--o{ BATCHES : "has"
     BATCHES ||--o{ STOCK_MOVEMENTS : "tracked by"
@@ -225,6 +227,7 @@ erDiagram
         timestamp created_at
         timestamp updated_at
     }
+```
 
 ## 3. Core Business-Rule Test Cases
 - **TC-01 (Encapsulation):** `Batch::decreaseStock()` rejects `qty <= 0`, expired batches, and `qty > available`.
