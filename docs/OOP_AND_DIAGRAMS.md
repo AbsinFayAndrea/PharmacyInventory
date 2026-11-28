@@ -107,18 +107,124 @@ classDiagram
 
 ## 2. Entity Relationship Diagram (Mermaid)
 
-```mermaid
 erDiagram
-    USERS ||--o{ SALES : "processes"
-    USERS ||--o{ AUDIT_LOGS : "performs"
-    USERS ||--o{ STOCK_MOVEMENTS : "records"
     SUPPLIERS ||--o{ BATCHES : "supplies"
     MEDICINES ||--o{ BATCHES : "has"
-    BATCHES ||--o{ SALE_ITEMS : "sold in"
     BATCHES ||--o{ STOCK_MOVEMENTS : "tracked by"
-    SALES ||--|{ SALE_ITEMS : "contains"
-    SALES ||--o| PAYMENTS : "settled by"
-```
+    BATCHES ||--o{ SALE_ITEMS : "sold as"
+    USERS ||--o{ STOCK_MOVEMENTS : "records"
+    USERS ||--o{ SALES : "processes"
+    USERS ||--o{ AUDIT_LOGS : "performs"
+    SALES ||--o{ SALE_ITEMS : "contains"
+    SALES ||--o| PAYMENTS : "paid by"
+
+    SUPPLIERS {
+        bigint id PK
+        varchar(255) name
+        varchar(50) contact_number
+        varchar(255) address
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    MEDICINES {
+        bigint id PK
+        varchar(255) name
+        varchar(255) generic_name
+        varchar(100) category
+        decimal unit_price "10,2"
+        int reorder_level
+        boolean requires_prescription
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    BATCHES {
+        bigint id PK
+        bigint medicine_id FK
+        bigint supplier_id FK
+        varchar(100) batch_number
+        date expiry_date
+        int quantity
+        decimal cost_price "10,2"
+        date received_date
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    STOCK_MOVEMENTS {
+        bigint id PK
+        bigint batch_id FK
+        bigint user_id FK
+        varchar(32) type
+        int quantity_change
+        varchar(255) reference "nullable"
+        timestamp created_at
+    }
+
+    USERS {
+        bigint id PK
+        varchar(255) name
+        varchar(255) email UK
+        timestamp email_verified_at "nullable"
+        varchar(255) password
+        varchar(100) remember_token "nullable"
+        varchar(32) role
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    AUDIT_LOGS {
+        bigint id PK
+        bigint user_id FK
+        varchar(100) action
+        varchar(100) entity_type
+        bigint entity_id
+        json changes "nullable"
+        timestamp created_at
+    }
+
+    SALES {
+        bigint id PK
+        bigint user_id FK
+        varchar(64) sale_number UK
+        varchar(32) status
+        varchar(32) discount_type "nullable"
+        decimal discount_value "10,2"
+        decimal subtotal "10,2"
+        decimal total "10,2"
+        varchar(100) prescription_number "nullable"
+        timestamp completed_at "nullable"
+        timestamp cancelled_at "nullable"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SALE_ITEMS {
+        bigint id PK
+        bigint sale_id FK
+        bigint batch_id FK
+        int quantity
+        decimal unit_price "10,2"
+        decimal subtotal "10,2"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PAYMENTS {
+        bigint id PK
+        bigint sale_id FK, UK
+        varchar(32) method
+        decimal amount_tendered "10,2"
+        decimal change_amount "10,2"
+        varchar(100) reference "nullable"
+        timestamp paid_at
+        timestamp created_at
+        timestamp updated_at
+    }
 
 ## 3. Core Business-Rule Test Cases
 - **TC-01 (Encapsulation):** `Batch::decreaseStock()` rejects `qty <= 0`, expired batches, and `qty > available`.
