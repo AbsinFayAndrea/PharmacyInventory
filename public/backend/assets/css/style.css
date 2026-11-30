@@ -44958,3 +44958,16 @@ table tbody tr th{
 .\[\&\:not\(\:placeholder-shown\)\]\:pt-6:not(:placeholder-shown){
   padding-top: 1.5rem;
 }
+/* Make form fields readable in dark mode */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #475569 !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1;
+}

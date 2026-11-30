@@ -47,54 +47,6 @@
 </head>
 
 <body>
-    <!-- ========== Switcher ========== -->
-    <div id="hs-overlay-switcher" class="hs-overlay hidden ti-offcanvas ti-offcanvas-right !border-0 no-print" tabindex="-1">
-        <div class="relative z-10 ti-offcanvas-header">
-            <h5 class="ti-offcanvas-title">Theme Switcher</h5>
-            <button type="button"
-                class="flex-shrink-0 p-0 transition-none ti-btn text-defaulttextcolor dark:text-defaulttextcolor/70 hover:text-gray-700"
-                data-hs-overlay="#hs-overlay-switcher">
-                <span class="sr-only">Close modal</span>
-                <i class="text-lg leading-none ri-close-circle-line"></i>
-            </button>
-        </div>
-        <div class="ti-offcanvas-body !h-full overflow-auto" id="switcher-body">
-            <div class="space-y-6">
-                <div>
-                    <p class="switcher-style-head">Theme Color Mode:</p>
-                    <div class="grid grid-cols-2 switcher-style">
-                        <div class="flex items-center">
-                            <input type="radio" name="theme-style" class="ti-form-radio" id="switcher-light-theme" checked>
-                            <label for="switcher-light-theme" class="font-semibold text-defaultsize text-defaulttextcolor ms-2">Light</label>
-                        </div>
-                        <div class="flex items-center">
-                            <input type="radio" name="theme-style" class="ti-form-radio" id="switcher-dark-theme">
-                            <label for="switcher-dark-theme" class="font-semibold text-defaultsize text-defaulttextcolor ms-2">Dark</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="!mt-0">
-                    <p class="switcher-style-head">Menu Colors:</p>
-                    <div class="flex space-x-3 switcher-style">
-                        <div class="ti-form-radio switch-select">
-                            <input class="ti-form-radio color-input color-white" type="radio" name="menu-colors" id="switcher-menu-light" checked>
-                        </div>
-                        <div class="ti-form-radio switch-select">
-                            <input class="ti-form-radio color-input color-dark" type="radio" name="menu-colors" id="switcher-menu-dark">
-                        </div>
-                        <div class="ti-form-radio switch-select">
-                            <input class="ti-form-radio color-input color-primary" type="radio" name="menu-colors" id="switcher-menu-primary">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="justify-between ti-offcanvas-footer sm:flex">
-            <a href="javascript:void(0);" id="reset-all" class="w-full m-1 ti-btn ti-btn-danger-full">Reset</a>
-        </div>
-    </div>
-    <!-- ========== END Switcher ========== -->
-
     <div class="page">
         <!-- Start::Header -->
         <header class="app-header no-print">

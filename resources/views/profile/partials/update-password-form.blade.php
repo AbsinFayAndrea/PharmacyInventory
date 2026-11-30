@@ -29,6 +29,22 @@
             <x-input-label for="update_password_password_confirmation" :value="__('Confirm Password')" />
             <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
             <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-2" />
+        <div class="flex items-center gap-2">
+            <input
+                id="show_passwords"
+                type="checkbox"
+                onchange="
+                    ['update_password_current_password', 'update_password_password', 
+        'update_password_password_confirmation']
+                    .forEach(id => {
+                        document.getElementById(id).type = this.checked ? 'text' : 'password';
+                     })
+                "
+             >
+            <label for="show_passwords" class="text-sm text-gray-600">
+                Show passwords
+        </label>
+    </div>
         </div>
 
         <div class="flex items-center gap-4">

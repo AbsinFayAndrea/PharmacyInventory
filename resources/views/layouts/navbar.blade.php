@@ -22,16 +22,19 @@
             </div>
         </div>
 
-        <div class="header-content-right">
+        <div class="header-content-right !flex !items-center">
             <!-- Quick POS Shortcut -->
-            <div class="header-element hidden sm:flex !items-center px-2">
-                <a href="{{ route('sales.create') }}" class="ti-btn ti-btn-sm ti-btn-primary-full !mb-0">
-                    <i class="ri-shopping-cart-2-line me-1"></i> New Sale
+            <div class="header-element hidden sm:flex !items-center px-2 flex-shrink-0">
+                <a href="{{ route('sales.create') }}"
+                    class="inline-flex items-center gap-1 whitespace-nowrap text-defaulttextcolor hover:text-
+            primary">
+                    <i class="ri-shopping-cart-2-line"></i>
+                    <span>New Sale</span>
                 </a>
             </div>
 
             <!-- Light and dark theme -->
-            <div class="header-element header-theme-mode hidden !items-center sm:block !py-[1rem] !px-[0.65rem]">
+            <div class="header-element header-theme-mode hidden sm:flex !items-center !self-center !my-0 !py-0 !px-[0.65rem]">
                 <a aria-label="Dark mode"
                     class="flex items-center justify-center flex-shrink-0 gap-2 text-xs font-medium transition-all rounded-full hs-dark-mode-active:hidden hs-dark-mode group"
                     href="javascript:;" data-hs-theme-click-value="dark">
@@ -46,12 +49,14 @@
 
             <!-- Fullscreen -->
             <div class="header-element header-fullscreen py-[1rem] md:px-[0.65rem] px-2">
-                <a aria-label="Fullscreen" onclick="openFullscreen();" href="javascript:void(0);"
-                    class="inline-flex flex-shrink-0 justify-center items-center gap-2 !rounded-full font-medium">
-                    <i class="bx bx-fullscreen full-screen-open header-link-icon"></i>
-                    <i class="hidden bx bx-exit-fullscreen full-screen-close header-link-icon"></i>
-                </a>
-            </div>
+                <button type="button"
+                    aria-label="Toggle fullscreen"
+                    onclick="document.fullscreenElement ? document.exitFullscreen() : 
+            document.documentElement.requestFullscreen()"
+                    class="inline-flex items-center justify-center">
+                <i class="bx bx-fullscreen header-link-icon"></i>
+    </button>
+</div>
 
             <!-- Header Profile -->
             <div class="header-element md:!px-[0.5rem] px-2 hs-dropdown profile-dropdown !items-center ti-dropdown [--placement:bottom-left]">
@@ -93,15 +98,6 @@
                         </li>
                     </ul>
                 </div>
-            </div>
-
-            <!-- Switcher Icon -->
-            <div class="header-element px-[0.48rem]">
-                <button aria-label="Theme Switcher" type="button"
-                    class="inline-flex items-center justify-center flex-shrink-0 gap-2 text-xs font-medium align-middle transition-all rounded-full hs-dropdown-toggle switcher-icon"
-                    data-hs-overlay="#hs-overlay-switcher">
-                    <i class="ri-settings-3-line header-link-icon text-[1.2rem]"></i>
-                </button>
             </div>
         </div>
     </div>
