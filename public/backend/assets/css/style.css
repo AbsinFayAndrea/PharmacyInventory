@@ -44969,5 +44969,5 @@ table tbody tr th{
 .dark input::placeholder,
 .dark textarea::placeholder {
     color: #cbd5e1 !important;
-    opacity: 1;
+    opacity: 2;
 }
